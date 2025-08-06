@@ -1,0 +1,42 @@
+@model ChainStoreSalesManagement.Models.ProductCategory
+@{
+    ViewData["Title"] = "Xóa danh mục sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Xóa danh mục sản phẩm</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <h3 class="card-title">Bạn có chắc chắn muốn xóa danh mục này?</h3>
+                    </div>
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-3">Tên danh mục</dt>
+                                <dd class="col-sm-9">@Model.Name</dd>
+                                <dt class="col-sm-3">Mô tả</dt>
+                                <dd class="col-sm-9">@Model.Description</dd>
+                            </dl>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

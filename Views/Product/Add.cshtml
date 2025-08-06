@@ -1,0 +1,116 @@
+@model ChainStoreSalesManagement.Models.Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var categories = ViewBag.Categories as List<ChainStoreSalesManagement.Models.ProductCategory>;
+    var stores = ViewBag.Stores as List<ChainStoreSalesManagement.Models.Store>;
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Thêm sản phẩm</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Thông tin sản phẩm</h3>
+                    </div>
+                    <form asp-action="Add" method="post" enctype="multipart/form-data">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="StoreId">Cửa hàng <span style="color:red">*</span></label>
+                                <select asp-for="StoreId" class="form-control select2">
+                                    <option value="">-- Chọn cửa hàng --</option>
+                                    @foreach (var s in stores)
+                                    {
+                                        <option value="@s.Id">@s.Name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="StoreId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="ProductCategoryId">Danh mục <span style="color:red">*</span></label>
+                                <select asp-for="ProductCategoryId" class="form-control select2">
+                                    <option value="">-- Chọn danh mục --</option>
+                                    @foreach (var c in categories)
+                                    {
+                                        <option value="@c.Id">@c.Name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="ProductCategoryId" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="Name">Tên sản phẩm <span style="color:red">*</span></label>
+                                <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="Price">Giá bán <span style="color:red">*</span></label>
+                                    <input asp-for="Price" class="form-control" />
+                                    <span asp-validation-for="Price" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="Stock">Tồn kho <span style="color:red">*</span></label>
+                                    <input asp-for="Stock" class="form-control" />
+                                    <span asp-validation-for="Stock" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="Barcode">Mã vạch</label>
+                                    <input asp-for="Barcode" class="form-control" />
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="SerialNumber">Serial</label>
+                                    <input asp-for="SerialNumber" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="Status">Trạng thái <span style="color:red">*</span></label>
+                                <select asp-for="Status" class="form-control">
+                                    <option value="Active">Hoạt động</option>
+                                    <option value="Inactive">Không hoạt động</option>
+                                    <option value="Warranty">Bảo hành</option>
+                                </select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Ảnh sản phẩm (có thể chọn nhiều)</label>
+                                <input type="file" name="ImageFiles" class="form-control" multiple accept="image/*" />
+                            </div>
+                            <div class="form-group">
+                                <label for="Description">Mô tả</label>
+                                <textarea asp-for="Description" class="form-control" placeholder="Nhập mô tả"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <link href="~/lib/select2/css/select2.min.css" rel="stylesheet" />
+    <script src="~/lib/select2/js/select2.full.min.js"></script>
+    <script>
+        $(function () {
+            $('.select2').select2();
+        });
+    </script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

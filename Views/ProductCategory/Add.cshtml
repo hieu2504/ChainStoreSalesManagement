@@ -1,0 +1,40 @@
+@model ChainStoreSalesManagement.Models.ProductCategory
+@{
+    ViewData["Title"] = "Thêm danh mục sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- AdminLTE 3: project-add.html style -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Thêm danh mục sản phẩm</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Thông tin danh mục</h3>
+                    </div>
+                    <form asp-action="Add" method="post" enctype="multipart/form-data">
+                        <div class="card-body">
+                            @Html.Partial("_Fields")
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

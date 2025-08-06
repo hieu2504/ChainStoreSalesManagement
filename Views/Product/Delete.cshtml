@@ -1,0 +1,56 @@
+@model ChainStoreSalesManagement.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Xóa sản phẩm</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <h3 class="card-title">Bạn có chắc chắn muốn xóa sản phẩm này?</h3>
+                    </div>
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-4">Tên sản phẩm</dt>
+                                <dd class="col-sm-8">@Model.Name</dd>
+                                <dt class="col-sm-4">Danh mục</dt>
+                                <dd class="col-sm-8">@Model.ProductCategory?.Name</dd>
+                                <dt class="col-sm-4">Cửa hàng</dt>
+                                <dd class="col-sm-8">@Model.Store?.Name</dd>
+                                <dt class="col-sm-4">Giá</dt>
+                                <dd class="col-sm-8">@Model.Price.ToString("N0")</dd>
+                                <dt class="col-sm-4">Ảnh</dt>
+                                <dd class="col-sm-8">
+                                    @if (Model.ProductImages != null && Model.ProductImages.Any())
+                                    {
+                                        foreach (var img in Model.ProductImages)
+                                        {
+                                            <img src="@img.ImageUrl" style="max-width:60px;max-height:40px;object-fit:cover;" class="mr-1 mb-1" />
+                                        }
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

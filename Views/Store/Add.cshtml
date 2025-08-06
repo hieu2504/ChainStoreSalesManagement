@@ -1,0 +1,93 @@
+@model ChainStoreSalesManagement.Models.Store
+@{
+    ViewData["Title"] = "Thêm cửa hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- AdminLTE 3: project-add.html style -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Thêm cửa hàng mới</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Thông tin cửa hàng</h3>
+                    </div>
+                    <form asp-action="Add" method="post">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="Name">Tên cửa hàng <span style="color:red">*</span></label>
+                                <input asp-for="Name" class="form-control" placeholder="Nhập tên cửa hàng" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Address">Địa chỉ <span style="color:red">*</span></label>
+                                <input asp-for="Address" class="form-control" placeholder="Nhập địa chỉ" />
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="PhoneNumber">Số điện thoại <span style="color:red">*</span></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="OwnerId">Chủ sở hữu <span style="color:red">*</span></label>
+                                <select asp-for="OwnerId" class="form-control select2" style="width:100%" data-placeholder="Chọn chủ sở hữu">
+                                    <option value="">-- Chọn chủ sở hữu --</option>
+                                    @foreach (var user in (IEnumerable<dynamic>)ViewBag.Users)
+                                    {
+                                        <option value="@user.Id">@user.UserName - @user.FullName</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="OwnerId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <link href="~/lib/select2/css/select2.min.css" rel="stylesheet" />
+    <script src="~/lib/select2/js/select2.full.min.js"></script>
+    <script>
+        if (window.jQuery) {
+            $(function () {
+                $('.select2').select2({
+                    theme: 'bootstrap4',
+                    allowClear: true,
+                    width: 'resolve',
+                    placeholder: 'Chọn chủ sở hữu',
+                    minimumResultsForSearch: 0
+                });
+            });
+        } else {
+            var jq = document.createElement('script');
+            jq.src = '/lib/jquery.min.js';
+            jq.onload = function() {
+                $('.select2').select2({
+                    theme: 'bootstrap4',
+                    allowClear: true,
+                    width: 'resolve',
+                    placeholder: 'Chọn chủ sở hữu',
+                    minimumResultsForSearch: 0
+                });
+            };
+            document.head.appendChild(jq);
+        }
+    </script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
